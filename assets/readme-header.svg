@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">MeowKit Lab</title>
+  <desc id="desc">A neon waveform becomes a small neural network on a pocket-sized MeowKit screen.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2="1">
+      <stop stop-color="#071019"/>
+      <stop offset="1" stop-color="#132b35"/>
+    </linearGradient>
+    <linearGradient id="screen" x2="1" y2="1">
+      <stop stop-color="#102333"/>
+      <stop offset="1" stop-color="#08141e"/>
+    </linearGradient>
+    <linearGradient id="wave" x2="1">
+      <stop stop-color="#b8f92b"/>
+      <stop offset="1" stop-color="#18d6d5"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#88b8bd" stroke-opacity=".09"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#night)"/>
+  <rect width="1200" height="320" fill="url(#grid)"/>
+  <path d="M0 263H1200" stroke="#a5e433" stroke-opacity=".25"/>
+  <path d="M0 266H1200" stroke="#a5e433" stroke-opacity=".12"/>
+
+  <g transform="translate(64 55)">
+    <rect width="110" height="28" rx="14" fill="#b8f92b"/>
+    <text x="55" y="19" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#08151b">ESP32-S3</text>
+    <text x="0" y="102" font-family="Arial,Helvetica,sans-serif" font-size="65" font-weight="800" letter-spacing="-2" fill="#f4f8f2">MEOWKIT <tspan fill="#b8f92b">LAB</tspan></text>
+    <text x="2" y="139" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" letter-spacing="3" fill="#b4d4d4">IR SIGNALS  /  TINYML  /  VISIBLE LEARNING</text>
+    <text x="2" y="190" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#89afb4">Real hardware. Inspectable tensors. Small models you can understand.</text>
+  </g>
+
+  <g transform="translate(785 30) rotate(4 175 130)">
+    <rect x="4" y="9" width="365" height="254" rx="30" fill="#02070a" opacity=".55"/>
+    <rect width="365" height="254" rx="30" fill="#e5e8dd" stroke="#aeb6aa" stroke-width="3"/>
+    <rect x="27" y="23" width="311" height="186" rx="12" fill="#061018"/>
+    <rect x="40" y="36" width="285" height="160" rx="3" fill="url(#screen)"/>
+    <path d="M55 114H309M55 74H309M55 154H309" stroke="#8ac0c4" stroke-opacity=".12"/>
+    <path d="M60 146h18v-49h16v49h19v-22h16v22h19v-49h17v49h18v-22h17v22h20v-40h16v40h18v-22h18v22h17" fill="none" stroke="url(#wave)" stroke-width="4" stroke-linejoin="round" filter="url(#glow)"/>
+    <path d="M207 75l43 20m-43-20l43 51m-43-20l43-11m-43 11l43 31m-43-31l43-11" stroke="#4dcdd1" stroke-opacity=".52" stroke-width="2"/>
+    <path d="M251 95l38-20m-38 0l38 47m-38 29l38-76m-38 0l38 47" stroke="#e171c8" stroke-opacity=".55" stroke-width="2"/>
+    <g fill="#b8f92b"><circle cx="207" cy="75" r="5"/><circle cx="207" cy="106" r="5"/></g>
+    <g fill="#31d4db"><circle cx="250" cy="95" r="7"/><circle cx="250" cy="126" r="7"/></g>
+    <g fill="#e98bd4"><circle cx="289" cy="75" r="8"/><circle cx="289" cy="122" r="8"/></g>
+    <circle cx="160" cy="230" r="15" fill="#e9544c"/>
+    <rect x="197" y="215" width="64" height="29" rx="13" fill="#b8f92b"/>
+    <rect x="270" y="215" width="64" height="29" rx="13" fill="#b8f92b"/>
+  </g>
+</svg>

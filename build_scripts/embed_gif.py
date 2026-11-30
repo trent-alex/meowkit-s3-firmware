@@ -10,6 +10,11 @@ Import("env")  # noqa: F821  (PlatformIO SCons magic)
 import os
 
 project_dir = env.subst("$PROJECT_DIR")
+
+def asset_ref(path, root):
+    """Return a project-relative path accepted by GNU assembler on each host."""
+    return os.path.relpath(path, root).replace("\\", "/")
+
 system_asset_dir = os.path.join(project_dir, "src", "system", "assets")
 gif_path    = os.path.join(system_asset_dir, "boot_animation.gif")
 splash_dir  = os.path.join(project_dir, "src", "splash")
@@ -19,7 +24,7 @@ hdr_out = os.path.join(splash_dir, "splash_gif.h")
 
 gif_exists = os.path.isfile(gif_path)
 gif_size   = os.path.getsize(gif_path) if gif_exists else 0
-gif_fwd    = gif_path.replace("\\", "/")   # GAS requires forward slashes on Windows
+gif_fwd    = asset_ref(gif_path, project_dir)
 
 boot_mp3_path = os.path.join(system_asset_dir, "boot_sound effects.mp3")
 button_mp3_path = os.path.join(system_asset_dir, "button_sound effects.mp3")
@@ -181,13 +186,13 @@ def incbin_symbol(symbol, path, exists, length=0):
     if not exists:
         return f"    .global {symbol}\n{symbol}:\n"
     return (f"    .global {symbol}\n{symbol}:\n"
-            f'    .incbin "{path.replace(chr(92), "/")}", 0, {length}\n'
+            f'    .incbin "{path}", 0, {length}\n'
             "    .balign 4\n")
 
 sound_asm = ("    .section .rodata\n"
              "    .balign 4\n" +
-             incbin_symbol("boot_sound_mp3_data", boot_mp3_path, boot_exists, boot_size) +
-             incbin_symbol("button_sound_mp3_data", button_mp3_path, button_exists, button_size))
+             incbin_symbol("boot_sound_mp3_data", asset_ref(boot_mp3_path, project_dir), boot_exists, boot_size) +
+             incbin_symbol("button_sound_mp3_data", asset_ref(button_mp3_path, project_dir), button_exists, button_size))
 sound_cpp = ('#include "system_sound_assets.h"\n\n'
              f"const size_t boot_sound_mp3_len = {boot_size}u;\n"
              f"const size_t button_sound_mp3_len = {button_size}u;\n"
@@ -217,8 +222,8 @@ vu_mask_size = os.path.getsize(vu_mask_path) if vu_mask_exists else 0
 
 vu_asm = ("    .section .rodata\n"
           "    .balign 4\n" +
-          incbin_symbol("vu_meter_bg_png", vu_bg_path, vu_bg_exists, vu_bg_size) +
-          incbin_symbol("vu_meter_mask_png", vu_mask_path, vu_mask_exists, vu_mask_size))
+          incbin_symbol("vu_meter_bg_png", asset_ref(vu_bg_path, project_dir), vu_bg_exists, vu_bg_size) +
+          incbin_symbol("vu_meter_mask_png", asset_ref(vu_mask_path, project_dir), vu_mask_exists, vu_mask_size))
 vu_header = ("#pragma once\n"
              "#include <stddef.h>\n"
              "#include <stdint.h>\n\n"

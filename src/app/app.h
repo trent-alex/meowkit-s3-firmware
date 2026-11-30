@@ -14,8 +14,9 @@
 
 /* ── LVGL icon declarations ── */
 #include "../ui/ui.h"
+LV_IMG_DECLARE(ui_img_blebracom_png);
 
-/* ── Active native app headers (app_01 ~ app_10) ── */
+/* ── Active native app headers (app_01 ~ app_12) ── */
 #include "app_01/dino.h"        /* Dino         */
 #include "app_02/matrix_rain.h" /* Matrix Rain  */
 #include "app_03/vu_meter.h"    /* VU Meter     */
@@ -26,6 +27,8 @@
 #include "app_08/badusb.h"      /* Bad USB      */
 #include "app_09/infrared.h"    /* Infrared     */
 #include "app_10/nfc.h"         /* NFC          */
+#include "app_11/signal_scope.h" /* Constellation */
+#include "app_12/ir_lab.h"       /* IR TinyML Lab */
 
 #include <mooncake.h>
 #include <memory>
@@ -47,6 +50,8 @@ inline void registerAllApps(mooncake::Mooncake& mc, DEVICES* dev)
     mc.installApp(std::make_unique<MOONCAKE::APPS::AppBadUSB>(dev)); /* app_08  Bad USB      */
     mc.installApp(std::make_unique<MOONCAKE::APPS::App09>(dev));     /* app_09  Infrared     */
     mc.installApp(std::make_unique<MOONCAKE::APPS::App10>(dev));     /* app_10  NFC          */
+    mc.installApp(std::make_unique<MOONCAKE::APPS::SignalScope>(dev)); /* app_11 Constellation */
+    mc.installApp(std::make_unique<MOONCAKE::APPS::IrLab>(dev));       /* app_12 IR TinyML Lab */
 }
 
 /**
@@ -66,6 +71,8 @@ static const void* const APP_BUILTIN_ICONS[] = {
     &ui_img_badusb_png,      /* app_08  Bad USB     */
     &ui_img_infrared_png,    /* app_09  Infrared    */
     &ui_img_nfc_png,         /* app_10  NFC         */
+    &ui_img_blebracom_png,   /* app_11  Constellation (temporary icon) */
+    &ui_img_infrared_png,    /* app_12  IR TinyML Lab (temporary icon) */
 };
 static const int APP_BUILTIN_ICONS_COUNT =
     (int)(sizeof(APP_BUILTIN_ICONS) / sizeof(APP_BUILTIN_ICONS[0]));

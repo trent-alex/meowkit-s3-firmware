@@ -69,6 +69,8 @@ wifi_bridge_status_t ui_wifi_bridge_get_status(void);
 
 /** true while an async scan is still running (WiFi.scanComplete() == -1). */
 bool ui_wifi_bridge_is_scanning(void);
+/** True until the bridge scan task has fully exited, including reconnect. */
+bool ui_wifi_bridge_scan_task_active(void);
 
 /** true when the last scan has finished and real results are available
  *  (WiFi.scanComplete() >= 0). Returns false while running (-1) or

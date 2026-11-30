@@ -45,6 +45,7 @@ static volatile int s_scan_gen   = 0;
 /* True while the scan task is active — suppresses WIFI_STA_DISCONNECTED
  * being treated as a connection failure during the pre-scan disconnect. */
 static volatile bool s_scan_running = false;
+static volatile bool s_scan_task_active = false;
 
 /* Reconnect after scan: saved here before we disconnect for the scan. */
 static char  s_post_scan_ssid[33] = "";
@@ -153,6 +154,7 @@ static void _scan_task(void *arg)
         s_need_reconnect = false;
     }
 
+    s_scan_task_active = false;
     vTaskDelete(NULL);
 }
 
@@ -196,12 +198,14 @@ void ui_wifi_bridge_start_scan(void)
     s_scan_running = true;    /* suppress disconnect→FAILED during pre-scan disconnect */
 
     int gen = (int)s_scan_gen;
+    s_scan_task_active = true;
     BaseType_t rc = xTaskCreate(_scan_task, "wifi_scan",
                                  4096, (void *)(intptr_t)gen,
                                  3, NULL);
     if (rc != pdPASS) {
         s_scan_count  = 0;
         s_scan_running = false;
+        s_scan_task_active = false;
         Serial.println("[wifi] ERROR: scan task creation failed");
     } else {
         Serial.printf("[wifi] scan task started (gen=%d, reconnect=%d)\n",
@@ -228,6 +232,7 @@ int  ui_wifi_bridge_get_scan_count(void)
 }
 
 bool ui_wifi_bridge_is_scanning(void)   { return (s_scan_count == -1); }
+bool ui_wifi_bridge_scan_task_active(void) { return s_scan_task_active; }
 bool ui_wifi_bridge_scan_complete(void) { return (s_scan_count >= 0);  }
 
 void ui_wifi_bridge_get_ssid(int idx, char *buf, int len)

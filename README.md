@@ -1,21 +1,35 @@
-## Documentation
+![MeowKit Lab: IR signals and TinyML on a pocket-sized ESP32-S3](assets/readme-header.svg)
 
-For setup, firmware updates, development guides, and product documentation, visit:
+# MeowKit Lab Firmware
 
-**[docs.meowkit.cc](https://docs.meowkit.cc/)**
+A hands-on firmware workspace for learning embedded systems on the MeowKit-S3. It builds on the [official MeowKit-S3 firmware](https://github.com/mingolucky/meowkit-s3-firmware) and adds two native apps:
 
-## Open-source statement
+| App | What it explores |
+| --- | --- |
+| [Constellation](CONSTELLATION.md) | A sky display and sensor-based bearing experiment. |
+| [IR TinyML Lab](src/app/app_12/README.md) | IR pulse timings, a 16-value input tensor, and an inspectable 16 → 8 → 3 neural network. |
 
-MeowKit-S3 firmware is open for learning, development, and community contribution. You are welcome to study the source code, report issues, improve existing features, and build new applications for MeowKit.
+The IR model is trained on **simulated** NEC-like, Sony-like, and unrelated pulse timings. Its live predictions are an experiment, not a validated remote decoder. The existing Infrared app remains the practical decoder for known protocols.
 
-Third-party libraries and components remain subject to their respective licenses. Please use security-related features only on devices you own or are authorized to test.
+## Build and flash
 
-## Become a contributor
+The project targets a MeowKit-S3 with an ESP32-S3-WROOM-1-N16R8, 16 MB flash, and 8 MB PSRAM. Install [PlatformIO IDE](https://docs.platformio.org/en/latest/integration/ide/vscode.html) or [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation/index.html), then run from this directory:
 
-We welcome practical ideas, clear bug reports, documentation improvements, and well-tested pull requests.
+```sh
+pio run -e esp32s3box
+pio run -e esp32s3box -t upload
+```
 
-Active contributors may be eligible to receive a MeowKit device for development and testing. Tell us about yourself, your proposed contribution, and links to relevant work:
+The upload script detects the running firmware's USB serial port and switches it to the ESP32-S3 downloader. A USB **data** cable is required. For a new Mac, follow [Second Mac setup](SECOND_MAC_SETUP.md). Do not use the stock web updater for this custom build; it installs the official release instead.
 
-**[info@whiteclifftech.com](mailto:info@whiteclifftech.com)**
+## Project map
 
-Maintained by Mingo and the MeowKit community.
+- `src/app/app_11/` — Constellation native app.
+- `src/app/app_12/` — IR TinyML Lab and its inference functions.
+- `tools/train_ir_lab.py` — reproducible, standard-library-only simulated-data training.
+- `host_tests/` — direct tests for the plain calculation functions.
+- `build_scripts/` — asset embedding and USB upload handoff.
+
+## Credit
+
+The base firmware and hardware integration are maintained by **Mingo and the MeowKit community**. Product documentation is at [docs.meowkit.cc](https://docs.meowkit.cc/). This repository records additional experiments on top of that source. Third-party components in `lib/` retain their own notices and terms.

@@ -61,6 +61,7 @@
 #include <SD_MMC.h>
 #include <lvgl.h>
 #include <esp_system.h>
+#include <esp_heap_caps.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
 
@@ -302,6 +303,11 @@ void Launcher::onCreate()
     Serial.printf("[Launcher] Ready — %d apps, heap=%lu\n\n",
                   (int)_mooncake.getAppNum(),
                   (unsigned long)esp_get_free_heap_size());
+    Serial.printf("[Memory] Internal free=%lu largest=%lu; PSRAM free=%lu largest=%lu\n",
+                  (unsigned long)heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+                  (unsigned long)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+                  (unsigned long)heap_caps_get_free_size(MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT),
+                  (unsigned long)heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
 }
 
 /* ── onLoop ────────────────────────────────────────── */
