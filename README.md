@@ -1,4 +1,4 @@
-![A cyborg cat operator watching neon bit rain and network signals](assets/cyborg-meow-banner.png)
+![The lime-green MeowKit mascot wired into a cyberpunk console and watching neon bit rain](assets/cyborg-meow-banner-v2.png)
 
 # MeowKit Lab Firmware
 
