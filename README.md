@@ -1,4 +1,4 @@
-![MeowKit Lab: IR signals and TinyML on a pocket-sized ESP32-S3](assets/readme-header.svg)
+![A cyborg cat operator watching neon bit rain and network signals](assets/cyborg-meow-banner.png)
 
 # MeowKit Lab Firmware
 
